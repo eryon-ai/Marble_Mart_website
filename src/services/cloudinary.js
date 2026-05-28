@@ -5,6 +5,26 @@
 export const optimizeImage = (url, { width = 1200, quality = 80, blur = false } = {}) => {
   if (!url) return '';
 
+  // Google Drive direct links handling (resize dynamically)
+  if (url.includes('drive.google.com') || url.includes('lh3.googleusercontent.com')) {
+    // If it's a drive.google.com/uc link, convert it to lh3 for resizability
+    let fileId = '';
+    if (url.includes('id=')) {
+      fileId = url.split('id=')[1].split('&')[0];
+    } else if (url.includes('/d/')) {
+      fileId = url.split('/d/')[1].split('=')[0];
+    }
+    
+    if (fileId) {
+      // Append resizing parameters
+      let params = `=w${width}`;
+      if (blur) params += '-w30-blur100'; // Google's proxy supports some blur/size flags, but simple tiny width is usually enough
+      else if (blur) params = `=w30`; 
+      
+      return `https://lh3.googleusercontent.com/d/${fileId}${params}`;
+    }
+  }
+
   // Check if it's an Unsplash URL, apply Unsplash source API transformations
   if (url.includes('unsplash.com')) {
     const baseUrl = url.split('?')[0];

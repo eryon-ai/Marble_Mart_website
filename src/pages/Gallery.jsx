@@ -378,19 +378,27 @@ export default function Gallery() {
                         {activeLightboxItem.description}
                       </p>
                       
-                      {/* Specifications Summary Mock Sheet */}
+                      {/* Specifications Summary Sheet */}
                       <div className="flex flex-col gap-3 text-[9px] uppercase tracking-widest text-zinc-500 border-t border-b border-white/5 py-6 my-2">
                         <div className="flex justify-between">
-                          <span>Slab Spec Curation</span>
-                          <span className="text-white font-medium">Statuario Classico / Calacatta Oro</span>
+                          <span>Spec Curation</span>
+                          <span className="text-white font-medium">
+                            {activeLightboxItem.category.includes('Onyx') ? 'Rare Translucent Onyx' : 
+                             activeLightboxItem.category.includes('Granite') ? 'High-Density Granite' : 
+                             'Premium Marble Slab'}
+                          </span>
                         </div>
                         <div className="flex justify-between">
                           <span>Refinement Grade</span>
-                          <span className="text-gold font-medium">Class A polished</span>
+                          <span className="text-gold font-medium">
+                            {activeLightboxItem.category.includes('Onyx') ? 'Illuminated Polish' : 'Class A Polished'}
+                          </span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Geological Origin</span>
-                          <span className="text-white font-medium">Apuan Quarry Alps, Carrara</span>
+                          <span>Origin Profile</span>
+                          <span className="text-white font-medium">
+                            {activeLightboxItem.category.includes('Imported') ? 'Global Reserves' : 'Indian Quarries'}
+                          </span>
                         </div>
                       </div>
                     </div>
